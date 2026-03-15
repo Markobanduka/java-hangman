@@ -2,6 +2,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.Timer;
+import java.util.TimerTask;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -30,6 +32,24 @@ public class Main {
 
         System.out.println("Guess a fruit!");
 
+        Timer timer = new Timer();
+        TimerTask task = new TimerTask() {
+            int timeLeft = 30;
+
+            @Override
+            public void run() {
+                System.out.printf("\rTime left: " + timeLeft + "  ");
+                timeLeft--;
+                if (timeLeft == 0) {
+                    System.out.print("Time's up!");
+                    System.exit(0);
+                }
+
+            }
+
+        };
+        timer.schedule(task, 0, 1000);
+
         while (wrong < 6) {
 
             System.out.println("\nWord: " + String.valueOf(hidden));
@@ -57,7 +77,7 @@ public class Main {
 
             if (!String.valueOf(hidden).contains("_")) {
                 System.out.println("YOU WON!");
-                scanner.close();
+                System.exit(0);
                 return;
             }
         }
