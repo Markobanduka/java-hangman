@@ -9,10 +9,12 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Random;
+import java.awt.Toolkit;
 
 public class Main {
+    private static String word = "";
+
     public static void main(String[] args) {
-        String word = "";
 
         try {
             List<String> fruits = Files.readAllLines(Paths.get("fruits.txt"));
@@ -41,7 +43,9 @@ public class Main {
                 System.out.printf("\rTime left: " + timeLeft + "  ");
                 timeLeft--;
                 if (timeLeft == 0) {
-                    System.out.print("Time's up!");
+                    System.out.println("\nTime's up!");
+                    System.out.println("YOU LOST! Word was: " + word);
+                    Toolkit.getDefaultToolkit().beep();
                     System.exit(0);
                 }
 
